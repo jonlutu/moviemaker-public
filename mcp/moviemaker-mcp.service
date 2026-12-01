@@ -1,0 +1,16 @@
+# HTTP mode of the Movie Maker MCP tools, for an agent on another machine.
+# NOT installed by default - see mcp/README.md. Loopback only; publish through a VPN / reverse proxy of your choice.
+[Unit]
+Description=Movie Maker MCP tools over HTTP (loopback; bearer token)
+After=moviemaker.service
+Wants=moviemaker.service
+
+[Service]
+WorkingDirectory=%h/moviemaker/mcp
+ExecStart=/usr/bin/python3 %h/moviemaker/mcp/moviemaker_mcp.py --http 127.0.0.1:8098
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

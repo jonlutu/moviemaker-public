@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0a10">
+<title>Movie Maker</title>
+<link rel="icon" href="/static/icon.svg">
+<link rel="stylesheet" href="/static/app.css?v=__V__">
+<link rel="stylesheet" href="/static/shots.css?v=__V__">
+<link rel="stylesheet" href="/static/edit.css?v=__V__">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#/projects" title="All projects"><span class="logo">🎬</span><span class="bname">Movie Maker</span></a>
+  <a class="pname hide" id="pname" href="#/projects"></a>
+  <span class="grow"></span>
+  <span class="pill" id="pill" title="What the app is doing right now"><i class="dot"></i><span id="pilltxt">ready</span></span>
+  <button class="iconbtn" id="refresh" type="button" title="Refresh this screen" aria-label="Refresh">⟳</button>
+</header>
+<nav class="mainnav" aria-label="Main">
+  <a href="#/projects" data-nav="projects">🎞 Projects</a>
+  <a href="#/cast" data-nav="cast">🧑‍🤝‍🧑 Cast</a>
+  <a href="#/settings" data-nav="settings">⚙️ Settings</a>
+</nav>
+<nav class="steps hide" id="steps" aria-label="Steps"></nav>
+<main id="main"><div class="loading">Loading…</div></main>
+<footer class="foot">Private tool · fictional adult characters only · label AI-made videos if you share them.</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="lightbox" class="hide"><img alt=""></div>
+<script src="/static/core.js?v=__V__" defer></script>
+<script src="/static/ai.js?v=__V__" defer></script>
+<script src="/static/projects.js?v=__V__" defer></script>
+<script src="/static/cast.js?v=__V__" defer></script>
+<script src="/static/story.js?v=__V__" defer></script>
+<script src="/static/storyboard.js?v=__V__" defer></script>
+<script src="/static/cards.js?v=__V__" defer></script>
+<script src="/static/shots.js?v=__V__" defer></script>
+<script src="/static/shots_make.js?v=__V__" defer></script>
+<script src="/static/settings.js?v=__V__" defer></script>
+<script src="/static/edit.js?v=__V__" defer></script>
+<script src="/static/edit_player.js?v=__V__" defer></script>
+<script src="/static/edit_timeline.js?v=__V__" defer></script>
+<script src="/static/edit_inspector.js?v=__V__" defer></script>
+<script src="/static/export.js?v=__V__" defer></script>
+<script src="/static/soon.js?v=__V__" defer></script>
+<script src="/static/app.js?v=__V__" defer></script>
+</body>
+</html>

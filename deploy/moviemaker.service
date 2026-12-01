@@ -1,0 +1,15 @@
+# systemd user unit: ~/.config/systemd/user/moviemaker.service
+[Unit]
+Description=Movie Maker web app (loopback only)
+After=network.target
+
+[Service]
+WorkingDirectory=%h/moviemaker
+EnvironmentFile=-%h/.config/moviemaker/moviemaker.env
+ExecStart=/usr/bin/python3 %h/moviemaker/server.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

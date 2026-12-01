@@ -1,0 +1,71 @@
+/* shots.css — the Shots step and the Settings tab (phase 2). Uses the colours and controls of app.css.
+   Phone first: one card per row with the clip on the left; from 700 px a grid of cards. */
+.clipgrid{display:grid;grid-template-columns:1fr;gap:.6rem;margin-top:.75rem}
+@media(min-width:700px){.clipgrid{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}}
+.clipcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:.6rem;min-width:0}
+.cliptop{display:flex;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.cliptop .sid{font-weight:800}
+.st{font-size:.72rem;font-weight:700;padding:.12rem .55rem;border-radius:99px;background:var(--card3);color:var(--dim);white-space:nowrap}
+.st.ok{background:rgba(79,209,139,.16);color:var(--ok)}
+.st.busy{background:rgba(255,181,71,.16);color:var(--warn);animation:pulse 1.4s infinite}
+.st.wait{background:rgba(139,123,255,.2);color:#c9c1ff}
+.st.warn{background:rgba(255,181,71,.16);color:var(--warn)}
+.st.bad{background:rgba(255,95,109,.16);color:var(--bad)}
+.clipmain{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:.6rem}
+.clipmain.wide{grid-template-columns:1fr}
+.clipmedia{position:relative;border-radius:var(--r2);overflow:hidden;background:#000;display:grid;place-items:center;text-align:center;align-self:start}
+.clipmedia.a916{aspect-ratio:9/16}.clipmedia.a169{aspect-ratio:16/9}.clipmedia.a11{aspect-ratio:1/1}
+.clipmedia video,.clipmedia img{width:100%;height:100%;object-fit:contain;background:#000}
+.clipmedia .tag{position:absolute;left:.35rem;top:.35rem;font-size:.62rem;font-weight:700;background:rgba(10,8,14,.75);color:var(--dim);
+  padding:.05rem .4rem;border-radius:99px}
+.clipside{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.clipact{font-size:.78rem;color:var(--dim);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.takes{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.take{display:inline-flex;align-items:center;gap:.3rem;padding:.3rem .5rem;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);
+  color:var(--dim);font:inherit;font-size:.74rem;cursor:pointer;min-height:34px}
+.take.on{border-color:var(--acc);color:var(--fg);background:rgba(255,95,162,.12)}
+.take .old{color:var(--warn);font-size:.64rem}
+.eb,.badge.paid,.badge.free{font-size:.62rem;font-weight:800;padding:.05rem .4rem;border-radius:99px;white-space:nowrap}
+.eb.paid,.badge.paid{background:rgba(255,95,162,.2);color:#ffb3d3}
+.eb.free,.badge.free{background:rgba(79,209,139,.16);color:var(--ok)}
+.clipbtns{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin-top:auto}
+.tryrow{display:inline-flex;gap:.25rem;align-items:center}
+.tryrow select{width:auto;min-height:34px;padding:.2rem 1.5rem .2rem .5rem;font-size:.8rem}
+details.more{margin-top:.5rem;font-size:.8rem}
+details.more summary{cursor:pointer;color:var(--dim);padding:.3rem 0}
+.optgrid{display:grid;grid-template-columns:1fr 1fr;gap:.4rem .6rem;margin-top:.3rem}
+.optgrid label{display:flex;flex-direction:column;gap:.2rem;font-size:.72rem;font-weight:650;color:var(--dim);min-width:0}
+.optgrid select,.optgrid input{min-height:36px;padding:.25rem .5rem;font-size:.84rem}
+.optgrid select{padding-right:1.5rem}
+.ptext{font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;min-height:120px;white-space:pre-wrap;color:var(--dim)}
+.ptext:not([readonly]){color:var(--fg);border-color:var(--acc2)}
+.pbtns{margin-top:.4rem}
+.src.badge{margin-left:.3rem}
+/* the panel above the grid */
+.mkrow{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .4rem}
+.mkrow .lbl{margin:0}
+.mkrow select{flex:1 1 100%}
+@media(min-width:700px){.mkrow select{flex:1 1 14rem;order:-1;max-width:30rem}.mkrow .lbl{order:-2}}
+.est{margin:.6rem 0;font-size:.9rem;line-height:1.5}
+.queue{margin-top:.7rem;border:1px solid var(--line2);border-radius:var(--r2);padding:.5rem .6rem;background:var(--bg2)}
+.qhead{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.3rem;font-size:.86rem}
+.qitem{display:grid;grid-template-columns:2.6rem 7.2rem minmax(0,1fr);gap:.4rem;font-size:.8rem;padding:.2rem 0;border-top:1px solid var(--line)}
+.qitem .sid{font-weight:800}
+.qitem.done span:nth-child(2){color:var(--ok)}.qitem.failed span:nth-child(2){color:var(--bad)}
+.qitem.rendering span:nth-child(2){color:var(--warn)}
+.qmsg{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mkbanner .note{margin-bottom:.6rem}
+/* approval code sheet */
+.sheet{position:fixed;inset:0;z-index:80;background:rgba(5,4,8,.72);display:flex;align-items:flex-end;justify-content:center;padding:.6rem}
+@media(min-width:700px){.sheet{align-items:center}}
+.sheetbox{width:min(100%,430px);background:var(--card2);border:1px solid var(--line2);border-radius:16px;padding:1rem;
+  padding-bottom:calc(1rem + env(safe-area-inset-bottom));box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.sheetbox p{margin:.4rem 0}
+#code{font-size:1.6rem;letter-spacing:.35em;text-align:center;font-weight:800;min-height:54px;margin-top:.4rem}
+#codeerr{margin-top:.5rem}
+/* settings */
+.keyrow{display:grid;grid-template-columns:auto 1fr;gap:.6rem;padding:.35rem 0;border-top:1px solid var(--line);font-size:.84rem}
+.keyrow code{font-size:.74rem;color:var(--dim);word-break:break-all}
+.tbl{width:100%;border-collapse:collapse;font-size:.8rem}
+.tbl th{text-align:left;color:var(--dim2);font-weight:650;padding:.2rem .3rem}
+.tbl td{padding:.25rem .3rem;border-top:1px solid var(--line)}

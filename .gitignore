@@ -1,0 +1,14 @@
+data/
+__pycache__/
+*.pyc
+*.tmp
+.env
+*.key
+*.token
+*.pem
+docs/screenshots/
+engines_local/ltx25/work/
+*.mp4
+*.wav
+*.png
+!static/*.png
