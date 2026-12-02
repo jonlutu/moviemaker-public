@@ -57,6 +57,7 @@ Full data model, API list and "how to add an engine / screen / transition" are i
 ## Requirements
 
 - Python 3.11+ (standard library only), **ffmpeg / ffprobe 7+**, **curl**.
+- Rendering waits for 15 GB of free memory by default; on a smaller machine set `MOVIEMAKER_RENDER_MIN_FREE_GB` (e.g. `4`).
 - Fonts: Noto Sans Bold; Noto Sans CJK for Japanese/Chinese/Korean subtitles (`config.FONT_FILES*`).
 - **An OpenAI-compatible LLM endpoint** at `127.0.0.1:8080` (llama.cpp / llama-swap / Ollama gateway). Model names are in `config.LLM`.
 - **A "Studio" HTTP service** at `127.0.0.1:8899` for pictures (Z-Image on ComfyUI), voices and a music library.

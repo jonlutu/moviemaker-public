@@ -14,6 +14,9 @@ jobs:
     # Debian 13 ships ffmpeg 7.1: the oldest ffmpeg the README promises (7+), so CI proves the minimum.
     container: debian:trixie
     timeout-minutes: 20
+    env:
+      # GitHub runners have ~16 GB in total; the render guard's default (15 GB free) is sized for a 128 GB box.
+      MOVIEMAKER_RENDER_MIN_FREE_GB: "2"
     steps:
       - name: Install Python, ffmpeg and git
         run: apt-get update && apt-get install -y --no-install-recommends python3 ffmpeg git ca-certificates

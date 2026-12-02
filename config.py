@@ -236,7 +236,7 @@ LOUDNESS = {"I": -14.0, "TP": -1.5, "LRA": 11.0}        # target loudness (LUFS)
 DUCK = {"threshold": 0.02, "ratio": 6, "attack": 150, "release": 900}
 FFMPEG_GRAPH_FLAG = "-/filter_complex"   # "read the filter graph from a file" (ffmpeg 7+; older: -filter_complex_script)
 RENDER_NICE = 10                         # renders run at lower priority
-RENDER_MIN_FREE_GB = 15                  # a render waits while the machine has less free memory than this
+RENDER_MIN_FREE_GB = int(os.environ.get("MOVIEMAKER_RENDER_MIN_FREE_GB") or 15)  # a render waits while less memory than this is free (env: lower it on small machines)
 RENDER_WAIT_S = 600                      # ... for at most this long
 
 # Music: a song from the Studio library or an uploaded file. Both are copied into the project.
