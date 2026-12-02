@@ -3,6 +3,7 @@ path, takes, clip serving, card-changed flag, and every failure / fallback decis
 import tests                      # noqa: F401  FIRST: points the data folder at a throw-away place
 import http.client
 import os
+import shutil
 import time
 import unittest
 from unittest import mock
@@ -10,6 +11,9 @@ from unittest import mock
 from lib import approval, budget, clips, engines, projects, render, settings, shot_batch, store
 from tests import fake_engine
 from tests.test_server import ServerCase
+
+# Shots are checked with ffprobe (lib/media.py); without ffmpeg on the machine these tests are skipped, not failed.
+HAVE_FFMPEG = bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
 
 DONE = ["queued", "running", "done"]
 
@@ -79,6 +83,8 @@ class PaidPath(ShotsCase):
         self.assertFalse(c["ok"])
         self.assertEqual(fake_engine.LOG, [])
 
+    @unittest.skipUnless(HAVE_FFMPEG, "needs ffmpeg/ffprobe to check generated clips")
+
     def test_full_batch_with_code(self):
         job = self.make()
         self.assertEqual((job["status"], job["error"]), ("done", None), job)
@@ -103,6 +109,8 @@ class PaidPath(ShotsCase):
         self.assertEqual([e["type"] for e in ledger], ["take", "take", "adjust"])
         self.assertEqual(budget.month_spent(), 0.55)                       # ledger total = takes + worker overhead
         self.assertNotIn("handle", str(v["batch"]))
+
+    @unittest.skipUnless(HAVE_FFMPEG, "needs ffmpeg/ffprobe to check generated clips")
 
     def test_clip_is_served_with_ranges_and_only_from_the_whitelist(self):
         self.make(shots=[self.sids[0]])
@@ -129,6 +137,8 @@ class PaidPath(ShotsCase):
                     "/files/projects/%s/clips/%s.mp4" % (self.pid, take["id"]), base + "abcdef12.mp4", "/files/projects/%s/batch.json" % self.pid):
             self.assertEqual(self.call("GET", bad, headers={})[0], 404, bad)
 
+    @unittest.skipUnless(HAVE_FFMPEG, "needs ffmpeg/ffprobe to check generated clips")
+
     def test_takes_choose_delete_and_card_changed(self):
         sid = self.sids[0]
         self.make(shots=[sid], takes=2)
@@ -152,6 +162,8 @@ class PaidPath(ShotsCase):
         self.assertNotIn("takes", copy)
         self.assertTrue(self.call("DELETE", "%s/shots/%s" % (self.base, sid))[1]["ok"])
         self.assertFalse(os.path.exists(store.clip_dir(self.pid, sid)))
+
+    @unittest.skipUnless(HAVE_FFMPEG, "needs ffmpeg/ffprobe to check generated clips")
 
     def test_pinned_prompt_is_sent_exactly_and_options_override(self):
         sid = self.sids[0]
@@ -177,6 +189,7 @@ class PaidPath(ShotsCase):
 
 
 class FreePath(ShotsCase):
+    @unittest.skipUnless(HAVE_FFMPEG, "needs ffmpeg/ffprobe to check generated clips")
     def test_free_engine_starts_without_a_code_and_costs_nothing(self):
         self.e = fake_engine.install(paid=False)
         r = self.call("POST", self.base + "/render/request", {"engine": "fake", "shots": [self.sids[0]]})[1]
@@ -261,6 +274,8 @@ class Failures(ShotsCase):
         b = self.view()["batch"]
         self.assertEqual((b["status"], [i["state"] for i in b["items"]]), ("cancelled", ["cancelled", "cancelled"]))
 
+    @unittest.skipUnless(HAVE_FFMPEG, "needs ffmpeg/ffprobe to check generated clips")
+
     def test_one_retry_for_infrastructure_errors_only(self):
         crash = {"state": "failed", "error": "worker exited", "infra": True}
         self.e = fake_engine.install(script=[[crash], DONE, DONE])
@@ -273,6 +288,8 @@ class Failures(ShotsCase):
         self.assertEqual([x[0] for x in fake_engine.LOG].count("submit"), 2)               # no retry; the batch goes on
         b = self.view()["batch"]
         self.assertEqual(([i["state"] for i in b["items"]], b["fallback"]), (["failed", "done"], True))
+
+    @unittest.skipUnless(HAVE_FFMPEG, "needs ffmpeg/ffprobe to check generated clips")
 
     def test_two_crashes_fail_the_shot(self):
         crash = {"state": "timed_out", "error": "timed out", "infra": True}

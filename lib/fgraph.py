@@ -136,7 +136,7 @@ def _join(segs, lines, audio_only):
             labels.append(("", "[ra%d]" % r))
         else:
             lines.append("".join("[v%d][a%d]" % (i, i) for i in run) + "concat=n=%d:v=1:a=1[cv%d][ra%d]" % (len(run), r, r))
-            lines.append("[cv%d]settb=1/%d[rv%d]" % (r, config.FPS, r))          # xfade wants both sides on the same clock
+            lines.append("[cv%d]settb=1/%d,fps=%d[rv%d]" % (r, config.FPS, config.FPS, r))  # xfade wants the same clock AND a declared constant rate (ffmpeg 7.x checks it)
             labels.append(("[rv%d]" % r, "[ra%d]" % r))
     (vacc, aacc), length = labels[0], sum(segs[i]["len_f"] for i in runs[0])
     for r in range(1, len(runs)):

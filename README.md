@@ -1,5 +1,7 @@
 # Movie Maker
 
+[![tests](https://github.com/jonlutu/moviemaker-public/actions/workflows/tests.yml/badge.svg)](https://github.com/jonlutu/moviemaker-public/actions/workflows/tests.yml)
+
 A self-hosted web app for making short AI-generated films with local language models, a paid-or-free video
 engine of your choice, and a built-in timeline editor. It walks a project through
 

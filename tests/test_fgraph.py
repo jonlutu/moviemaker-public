@@ -41,7 +41,7 @@ class Graph(unittest.TestCase):
             CLIP_V % (1, 24, 96, 72) + ",fade=t=out:s=66:n=6[v2]",
             SOUND[2],
             "[v0][a0][v1][a1]concat=n=2:v=1:a=1[cv0][ra0]",
-            "[cv0]settb=1/24[rv0]",
+            "[cv0]settb=1/24,fps=24[rv0]",
             "[rv0][v2]xfade=transition=fade:duration=0.500000:offset=6.666667[xv1]",
             "[ra0][a2]acrossfade=ns=24000:c1=tri:c2=tri[xa1]",
             "[xv1]" + T % ("o0_0.txt", 30, 607, 7) + ":enable='between(n,60,107)',"
@@ -94,7 +94,7 @@ class Graph(unittest.TestCase):
         self.assertEqual(lines[2], "color=c=black:s=360x640:r=24,trim=end_frame=124,setsar=1,format=yuv420p," + T % ("p1_0.txt", 15, 51, 4) + "[v1]")
         self.assertEqual(built["files"], {"p0_0.txt": "Shot 1.1 - not made yet", "p1_0.txt": "Shot 1.2 - not made yet"})
         self.assertEqual(lines[4:], [
-            "[v0][a0][v1][a1]concat=n=2:v=1:a=1[cv0][ra0]", "[cv0]settb=1/24[rv0]", "[rv0]null[vout]",
+            "[v0][a0][v1][a1]concat=n=2:v=1:a=1[cv0][ra0]", "[cv0]settb=1/24,fps=24[rv0]", "[rv0]null[vout]",
             "[1:a]aresample=48000," + A + ",atrim=start_sample=0:end_sample=240000,asetpts=PTS-STARTPTS[mu0]",
             "[ra0][mu0]amix=inputs=2:duration=first:dropout_transition=0:normalize=0[mix]",
             "[mix]loudnorm=I=-14.0:TP=-1.5:LRA=11.0,aresample=48000[aout]"])
